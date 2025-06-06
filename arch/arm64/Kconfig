@@ -1332,3 +1332,10 @@ config EXYNOS7904_M30LTE_SWA_OPEN
         help
           Galaxy M30 DTS
 
+
+config EXYNOS7885_JACKPOT2LTE_EUR_OPEN
+	bool "Galaxy A8+"
+	default n
+	help
+	  Select this to enable support for
+	  building the jackpot2lte DTS.
