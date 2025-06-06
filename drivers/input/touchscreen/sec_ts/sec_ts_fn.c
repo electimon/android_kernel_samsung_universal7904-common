@@ -49,7 +49,9 @@ static void run_self_delta_read(void *device_data);
 static void run_self_delta_read_all(void *device_data);
 static void run_self_raw_p2p_min_read_all(void *device_data);
 static void run_self_raw_p2p_max_read_all(void *device_data);
+#ifdef CONFIG_SEC_DEBUG
 static void run_rawdata_read_all(void *device_data);
+#endif
 static void run_force_calibration(void *device_data);
 static void get_force_calibration(void *device_data);
 #ifdef USE_PRESSURE_SENSOR
@@ -142,7 +144,9 @@ static struct sec_cmd sec_cmds[] = {
 	{SEC_CMD("run_self_delta_read_all", run_self_delta_read_all),},
 	{SEC_CMD("run_self_raw_p2p_min_read_all", run_self_raw_p2p_min_read_all),},
 	{SEC_CMD("run_self_raw_p2p_max_read_all", run_self_raw_p2p_max_read_all),},
+#ifdef CONFIG_SEC_DEBUG
 	{SEC_CMD("run_rawdata_read_all", run_rawdata_read_all),},
+#endif
 	{SEC_CMD("run_force_calibration", run_force_calibration),},
 	{SEC_CMD("get_force_calibration", get_force_calibration),},
 #ifdef USE_PRESSURE_SENSOR
@@ -1208,6 +1212,7 @@ int sec_ts_release_tmode(struct sec_ts_data *ts)
 	return ret;
 }
 
+#ifdef CONFIG_SEC_DEBUG
 static void sec_ts_print_frame(struct sec_ts_data *ts, short *min, short *max)
 {
 	int i = 0;
@@ -1263,6 +1268,7 @@ static void sec_ts_print_frame(struct sec_ts_data *ts, short *min, short *max)
 	}
 	kfree(pStr);
 }
+#endif
 
 static int sec_ts_read_frame(struct sec_ts_data *ts, u8 type, short *min,
 		short *max, bool save_result)
@@ -1339,8 +1345,8 @@ static int sec_ts_read_frame(struct sec_ts_data *ts, u8 type, short *min,
 #ifdef DEBUG_MSG
 	input_info(true, &ts->client->dev, "%s: 02X%02X%02X readbytes=%d\n", __func__,
 			pRead[0], pRead[1], pRead[2], readbytes);
-#endif
 	sec_ts_print_frame(ts, min, max);
+#endif
 
 	temp = kzalloc(readbytes, GFP_KERNEL);
 	if (!temp)
@@ -1368,6 +1374,7 @@ ErrorExit:
 	return ret;
 }
 
+#ifdef CONFIG_SEC_DEBUG
 static void sec_ts_print_channel(struct sec_ts_data *ts)
 {
 	unsigned char *pStr = NULL;
@@ -1448,6 +1455,7 @@ static void sec_ts_print_channel(struct sec_ts_data *ts)
 	input_raw_info(true, &ts->client->dev, "%s\n", pStr);
 	vfree(pStr);
 }
+#endif
 
 static int sec_ts_read_channel(struct sec_ts_data *ts, u8 type, short *min, short *max,
 						bool save_result)
@@ -2971,7 +2979,9 @@ void sec_ts_get_saved_cmoffset(struct sec_ts_data *ts)
 
 	min = max = ts->pFrame[0];
 
+#ifdef CONFIG_SEC_DEBUG
 	sec_ts_print_frame(ts, &min, &max);
+#endif
 
 err_exit:
 	kfree(rBuff);
@@ -2988,6 +2998,7 @@ err_exit:
  * otherwise, (full_read : false, especially on boot time)
  * only "mutual 3, 5, 29" data will be saved in log
  */
+#ifdef CONFIG_SEC_DEBUG
 void sec_ts_run_rawdata_all(struct sec_ts_data *ts, bool full_read)
 {
 	short min, max;
@@ -3126,6 +3137,7 @@ out:
 	sec_cmd_set_cmd_result(sec, buff, strnlen(buff, sizeof(buff)));
 	input_info(true, &ts->client->dev, "%s: %s\n", __func__, buff);
 }
+#endif
 
 /* Use TSP NV area
  * buff[0] : offset from user NVM storage
