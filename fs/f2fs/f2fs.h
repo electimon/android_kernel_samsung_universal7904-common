@@ -1943,7 +1943,7 @@ static inline bool __allow_reserved_blocks(struct f2fs_sb_info *sbi,
 }
 
 static inline bool f2fs_android_claim_sec_r_blocks(unsigned long flags) {
-#if ANDROID_VERSION < 90000
+#if CONFIG_ANDROID_VERSION < 90000
 	if (in_group_p(AID_USE_SEC_RESERVED))
 		return true;
 #endif

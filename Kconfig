@@ -9,11 +9,9 @@ config SRCARCH
 	option env="SRCARCH"
 
 config ANDROID_VERSION
-	string
-	option env="ANDROID_VERSION"
+	int "Android Version"
 
 config ANDROID_MAJOR_VERSION
-	string
-	option env="ANDROID_MAJOR_VERSION"
+	int "Android Major Version"
 
 source "arch/$SRCARCH/Kconfig"

@@ -80,7 +80,9 @@ enum
 extern int sec_set_param(unsigned long offset, char val);
 extern int sec_set_param_str(unsigned long offset, const char *val, int size);
 extern int sec_get_param_str(unsigned long offset, char *val);
+#ifdef CONFIG_SEC_DEBUG
 extern void sec_debug_recovery_reboot(void);
+#endif
 #else
 #define sec_set_param(a,b)			{-1)
 #endif /* CONFIG_SEC_PARAM */
