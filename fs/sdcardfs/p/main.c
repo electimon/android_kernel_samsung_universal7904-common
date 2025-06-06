@@ -310,7 +310,7 @@ static int sdcardfs_read_super(struct vfsmount *mnt, struct super_block *sb,
 	atomic_inc(&lower_sb->s_active);
 	sdcardfs_set_lower_super(sb, lower_sb);
 
-#if ANDROID_VERSION < 100000
+#if CONFIG_ANDROID_VERSION < 100000
 	if (lower_sb->s_magic != EXT4_SUPER_MAGIC &&
 			lower_sb->s_magic != F2FS_SUPER_MAGIC)
 		sb_info->options.nocache = true;

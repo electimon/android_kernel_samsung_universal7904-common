@@ -105,7 +105,7 @@ config SEC_DEBUG_FILE_LEAK
 comment "Samsung TN BSP Options"
 config SEC_PARAM
 	bool "Enable Param modification"
-	depends on SEC_DEBUG
+#	depends on SEC_DEBUG
 	default n
 	help
 	  Samsung TN Param Feature.

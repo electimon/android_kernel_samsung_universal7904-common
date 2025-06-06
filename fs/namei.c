@@ -3838,7 +3838,7 @@ static long do_rmdir(int dfd, const char __user *pathname)
 	struct qstr last;
 	int type;
 	unsigned int lookup_flags = 0;
-#if ANDROID_VERSION < 80000
+#if CONFIG_ANDROID_VERSION < 80000
 	char *path_buf = NULL;
 	char *propagate_path = NULL;
 #endif
@@ -3876,7 +3876,7 @@ retry:
 	error = security_path_rmdir(&path, dentry);
 	if (error)
 		goto exit3;
-#if ANDROID_VERSION < 80000
+#if CONFIG_ANDROID_VERSION < 80000
 	if (dentry->d_sb->s_op->unlink_callback) {
 		path_buf = kmalloc(PATH_MAX, GFP_KERNEL);
 		propagate_path = dentry_path_raw(dentry, path_buf, PATH_MAX);
@@ -3891,7 +3891,7 @@ exit3:
 	dput(dentry);
 exit2:
 	mutex_unlock(&path.dentry->d_inode->i_mutex);
-#if ANDROID_VERSION < 80000
+#if CONFIG_ANDROID_VERSION < 80000
 	if (path_buf && !error) {
 		path.dentry->d_sb->s_op->unlink_callback(path.dentry->d_sb, propagate_path);
 	}
@@ -3997,7 +3997,7 @@ static long do_unlinkat(int dfd, const char __user *pathname)
 	struct inode *inode = NULL;
 	struct inode *delegated_inode = NULL;
 	unsigned int lookup_flags = 0;
-#if ANDROID_VERSION < 80000
+#if CONFIG_ANDROID_VERSION < 80000
 	char *path_buf = NULL;
 	char *propagate_path = NULL;
 #endif
@@ -4025,7 +4025,7 @@ retry_deleg:
 		inode = dentry->d_inode;
 		if (d_is_negative(dentry))
 			goto slashes;
-#if ANDROID_VERSION < 80000
+#if CONFIG_ANDROID_VERSION < 80000
 		if (inode->i_sb->s_op->unlink_callback) {
 			path_buf = kmalloc(PATH_MAX, GFP_KERNEL);
 			propagate_path = dentry_path_raw(dentry, path_buf, PATH_MAX);
@@ -4044,7 +4044,7 @@ exit2:
 		dput(dentry);
 	}
 	mutex_unlock(&path.dentry->d_inode->i_mutex);
-#if ANDROID_VERSION < 80000
+#if CONFIG_ANDROID_VERSION < 80000
 	if (path_buf && !error) {
 		inode->i_sb->s_op->unlink_callback(inode->i_sb, propagate_path);
 	}

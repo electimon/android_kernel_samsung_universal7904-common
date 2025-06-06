@@ -74,8 +74,8 @@ config EXYNOS_SUPPORT_FB_HANDOVER
 
 config DPU_20
 	bool "New fence operation and New header sync with HWC2.0"
-	depends on EXYNOS_DECON_7885 && (ANDROID_VERSION >= 90000)
-	default y if (ANDROID_VERSION >= 90000)
+	depends on EXYNOS_DECON_7885 && (CONFIG_ANDROID_VERSION >= 90000)
+	default y if (CONFIG_ANDROID_VERSION >= 90000)
 
 config LCD_HMT
 	bool "Suppot video emul & aid reverse to VR"

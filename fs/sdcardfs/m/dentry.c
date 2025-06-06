@@ -34,7 +34,7 @@ static int sdcardfs_d_revalidate(struct dentry *dentry, unsigned int flags)
 	struct dentry *parent_lower_dentry = NULL;
 	struct dentry *lower_cur_parent_dentry = NULL;
 	struct dentry *lower_dentry = NULL;
-#if ANDROID_VERSION >= 70000
+#if CONFIG_ANDROID_VERSION >= 70000
 	struct sdcardfs_inode_info *info = SDCARDFS_I(d_inode(dentry));
 	struct packagelist_data *pkgl_dat = SDCARDFS_SB(dentry->d_sb)->pkgl_id;
 #endif
@@ -62,7 +62,7 @@ static int sdcardfs_d_revalidate(struct dentry *dentry, unsigned int flags)
 		return 0;
 	}
 
-#if ANDROID_VERSION >= 70000
+#if CONFIG_ANDROID_VERSION >= 70000
 	if (info->perm == PERM_ANDROID_OBB &&
 			atomic_read(&pkgl_dat->newly_created)) {
 		d_drop(dentry);
