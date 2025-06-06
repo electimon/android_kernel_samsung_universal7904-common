@@ -93,7 +93,7 @@
 #define SENSOR_INFO_SCONTEXT                                    {"scontext_iio", true, REPORT_MODE_CONTINUOUS, 0, 64}
 #define SENSOR_INFO_WAKE_UP_MOTION                              {"wake_up_motion", WAKE_UP_MOTION_ENABLED, REPORT_MODE_ON_CHANGE, 1, 1}
 
-#if ANDROID_VERSION >= 90000
+#if CONFIG_ANDROID_VERSION >= 90000
 #define SENSOR_INFO_LIGHT                                       {"light_sensor", LIGHT_ENABLED, REPORT_MODE_ON_CHANGE, 18, 4}
 #define SENSOR_INFO_LIGHT_CCT                                   {"light_cct_sensor", LIGHT_ENABLED, REPORT_MODE_ON_CHANGE, 18, 8}
 #define SENSOR_INFO_PROXIMITY                                   {"proximity_sensor", PROXIMITY_ENABLED, REPORT_MODE_ON_CHANGE, 2, 1}
