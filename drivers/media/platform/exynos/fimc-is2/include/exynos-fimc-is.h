@@ -13,7 +13,7 @@
 
 #include <linux/platform_device.h>
 #include <linux/clk-provider.h>
-#include "fimc-is-hw-dvfs.h"
+#include <fimc-is-hw-dvfs.h>
 
 extern int debug_clk;
 

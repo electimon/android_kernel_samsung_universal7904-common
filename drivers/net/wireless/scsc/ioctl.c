@@ -502,7 +502,7 @@ static ssize_t slsi_p2p_ecsa(struct net_device *dev, char *command, int buf_len)
 #endif
 	if (channel == 165 && bandwidth != 20) {
 		bandwidth = 20;
-		chan_type = NL80211_CHAN_WIDTH_20;
+		chan_type = NL80211_CHAN_HT20;
 	}
 	cfg80211_chandef_create(&chandef, chandef.chan, chan_type);
 	chan_info = slsi_get_chann_info(sdev, &chandef);
@@ -661,7 +661,7 @@ static int slsi_p2p_lo_start(struct net_device *dev, char *command, int cmd_len)
 	unsigned int channel, duration, interval, count;
 	int  ret = 0;
 	int  freq;
-	enum nl80211_band band;
+	enum ieee80211_band band;
 
 	ioctl_args = slsi_get_private_command_args(command, cmd_len, 4);
 	SLSI_VERIFY_IOCTL_ARGS(sdev, ioctl_args);
@@ -1185,7 +1185,7 @@ static ssize_t slsi_reassoc_write(struct net_device *dev, char *command, int buf
 	u8                  bssid[6] = { 0 };
 	int                 channel = 0;
 	int                 freq = 0;
-	enum nl80211_band band = NL80211_BAND_2GHZ;
+	enum ieee80211_band band = IEEE80211_BAND_2GHZ;
 	int                 r = 0;
 	struct slsi_ioctl_args *ioctl_args = NULL;
 
@@ -1227,7 +1227,7 @@ static ssize_t slsi_reassoc_write(struct net_device *dev, char *command, int buf
 	}
 
 	if (channel > 14)
-		band = NL80211_BAND_5GHZ;
+		band = IEEE80211_BAND_5GHZ;
 	freq = (u16)ieee80211_channel_to_frequency(channel, band);
 
 	ndev_vif = netdev_priv(dev);
@@ -2447,7 +2447,7 @@ static ssize_t slsi_auto_chan_write(struct net_device *dev, char *command, int b
 	for (chan = 1; chan <= n_channels; chan++) {
 		int center_freq;
 
-		center_freq = ieee80211_channel_to_frequency(chan, NL80211_BAND_2GHZ);
+		center_freq = ieee80211_channel_to_frequency(chan, IEEE80211_BAND_2GHZ);
 		channels[count_channels] = ieee80211_get_channel(sdev->wiphy, center_freq);
 		if (!channels[count_channels])
 			SLSI_WARN(sdev, "channel number:%d invalid\n", chan);
