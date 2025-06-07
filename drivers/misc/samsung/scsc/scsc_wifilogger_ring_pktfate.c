@@ -262,7 +262,7 @@ void scsc_wifilogger_ring_pktfate_log_rx_frame(wifi_rx_packet_fate fate, u16 du_
 	if (ma_unitdata)
 		len = len <= MAX_UNITDATA_LOGGED_SZ ? len : MAX_UNITDATA_LOGGED_SZ;
 
-	rxr.fate = fate;
+	rxr.fate = (wifi_tx_packet_fate)fate;
 	rxr.frame_inf.payload_type = du_desc == SCSC_DUD_ETHERNET_FRAME ? FRAME_TYPE_ETHERNET_II :
 				    (du_desc == SCSC_DUD_80211_FRAME ? FRAME_TYPE_80211_MGMT : FRAME_TYPE_UNKNOWN);
 	rxr.frame_inf.frame_len = len;

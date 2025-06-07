@@ -1807,7 +1807,7 @@ void decon_reg_configure_lcd(u32 id, struct decon_param *p)
 		if (dsi_mode == DSI_MODE_DUAL_DSI)
 			d_path = DPATH_NOCOMP_SPLITTER_FF0FF1_FORMATTER01_DSIMIF01;
 		else if (id == 2)
-			d_path = DECON2_NOCOMP_FF0_FORMATTER0_DISPIF;
+			d_path = (enum decon_data_path)DECON2_NOCOMP_FF0_FORMATTER0_DISPIF;
 		else
 			d_path = DPATH_NOCOMP_FF0_FORMATTER0_DSIMIF0;
 		decon_reg_set_data_path(id, d_path, e_path);
@@ -2430,7 +2430,7 @@ u32 decon_reg_get_height(u32 id, int dsi_mode)
 	return (FORMATTER_HEIGHT_GET(val));
 }
 
-const double decon_clocks_table[][CLK_ID_MAX] = {
+const unsigned int decon_clocks_table[][CLK_ID_MAX] = {
 	/* VCLK,  ECLK,  ACLK,  PCLK,  DISP_PLL,  resolution,            MIC_ratio, DSC count */
 	{    71,   168,   400,    66,        71, 1080 * 1920,     MIC_COMP_BYPASS,         0},
 	{    63,   168,   400,    66,        63, 1440 * 2560,  MIC_COMP_RATIO_1_2,         0},
@@ -2483,7 +2483,7 @@ void decon_reg_get_clock_ratio(struct decon_clocks *clks, struct decon_lcd *lcd_
 		break;
 	}
 
-	decon_dbg("%s: VCLK %ld ECLK %ld ACLK %ld PCLK %ld DPLL %ld\n",
+	decon_dbg("%s: VCLK %lu ECLK %lu ACLK %lu PCLK %lu DPLL %lu\n",
 		__func__,
 		clks->decon[CLK_ID_VCLK],
 		clks->decon[CLK_ID_ECLK],
