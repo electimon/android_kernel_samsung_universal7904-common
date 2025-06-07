@@ -5687,7 +5687,7 @@ int slsi_set_mib_wifi_sharing_5ghz_channel(struct net_device *dev, u16 psid, cha
 				goto exit;
 			}
 			/*if channel is not already present , then only add it*/
-			freq_to_be_checked = ieee80211_channel_to_frequency(indoor_chan_arg, NL80211_BAND_5GHZ);
+			freq_to_be_checked = ieee80211_channel_to_frequency(indoor_chan_arg, IEEE80211_BAND_5GHZ);
 			if (slsi_if_valid_wifi_sharing_channel(sdev, freq_to_be_checked) &&
 			    (!slsi_check_if_channel_restricted_already(sdev, indoor_chan_arg))) {
 				if ((sdev->num_5g_restricted_channels) > 24)
@@ -5700,7 +5700,7 @@ int slsi_set_mib_wifi_sharing_5ghz_channel(struct net_device *dev, u16 psid, cha
 		if (new_channels) {
 			for (i = 0; i < (sdev->num_5g_restricted_channels); i++) {
 				freq = ieee80211_channel_to_frequency(sdev->wifi_sharing_5g_restricted_channels[i],
-								      NL80211_BAND_5GHZ);
+								      IEEE80211_BAND_5GHZ);
 				for (j = 0; j < 25; j++) {
 					if (slsi_5ghz_all_channels[j] == freq) {
 						bit = j + 14;

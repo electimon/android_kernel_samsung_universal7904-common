@@ -488,10 +488,12 @@ static bool is_zspage_isolated(struct zspage *zspage)
 	return zspage->isolated;
 }
 
+#ifdef CONFIG_DEBUG_VM
 static int is_first_page(struct page *page)
 {
 	return PagePrivate(page);
 }
+#endif
 
 /* Protected by class->lock */
 static inline int get_zspage_inuse(struct zspage *zspage)
@@ -513,7 +515,9 @@ static inline struct page *get_first_page(struct zspage *zspage)
 {
 	struct page *first_page = zspage->first_page;
 
+#ifdef CONFIG_DEBUG_VM
 	VM_BUG_ON_PAGE(!is_first_page(first_page), first_page);
+#endif
 	return first_page;
 }
 
@@ -775,7 +779,8 @@ static void insert_zspage(struct size_class *class,
 {
 	struct zspage *head;
 
-	zs_stat_inc(class, fullness, 1);
+	zs_stat_inc(class, fullness == ZS_ALMOST_EMPTY ?
+			CLASS_ALMOST_EMPTY : CLASS_ALMOST_FULL, 1);
 	head = list_first_entry_or_null(&class->fullness_list[fullness],
 					struct zspage, list);
 	/*
@@ -803,7 +808,8 @@ static void remove_zspage(struct size_class *class,
 	VM_BUG_ON(is_zspage_isolated(zspage));
 
 	list_del_init(&zspage->list);
-	zs_stat_dec(class, fullness, 1);
+	zs_stat_dec(class, fullness == ZS_ALMOST_EMPTY ?
+		CLASS_ALMOST_EMPTY : CLASS_ALMOST_FULL, 1);
 }
 
 /*
@@ -926,7 +932,9 @@ static unsigned long handle_to_obj(unsigned long handle)
 static unsigned long obj_to_head(struct page *page, void *obj)
 {
 	if (unlikely(PageHugeObject(page))) {
+#ifdef CONFIG_DEBUG_VM
 		VM_BUG_ON_PAGE(!is_first_page(page), page);
+#endif
 		return page->index;
 	} else
 		return *(unsigned long *)obj;
