@@ -260,6 +260,12 @@ config ZONE_MOVABLE_SIZE_MBYTES
 	  Set Movable Zone size based on bits shift value. Movable Zone size
 	  must be less than the highest populated zone.
 
+config MODEL_JACKPOT2LTE
+	bool "Building for Samsung Galaxy A8+ (2018)"
+	default n
+	help
+	  Enable this to enable support for jackpot2lte specific things.
+
 endmenu
 
 endmenu
