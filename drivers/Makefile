@@ -174,4 +174,6 @@ obj-$(CONFIG_STM)		+= hwtracing/stm/
 obj-$(CONFIG_ANDROID)		+= android/
 obj-$(CONFIG_NVMEM)		+= nvmem/
 obj-$(CONFIG_FPGA)		+= fpga/
+# CCIC
+obj-y  += ccic/
 obj-$(CONFIG_TEE)		+= tee/
