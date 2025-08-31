@@ -84,12 +84,6 @@ config ANDROID_INTF_ALARM_DEV
 	  elapsed realtime, and a non-wakeup alarm on the monotonic clock.
 	  Also exports the alarm interface to user-space.
 	  
-config SAMSUNG_FREECESS
-	bool "thraw frozen process when recv sig"
-	default n
-	help
-	  thraw frozen process when recv sig.
-	  
 config LMK_SKIP_KILL
 	bool "skip kill chrome & sbrowser from lmk driver"
 	default n
@@ -111,12 +105,6 @@ config ANDROID_VSOC
 	  This option adds support for the Virtual SoC driver needed to boot
 	  a 'cuttlefish' Android image inside QEmu. The driver interacts with
 	  a QEmu ivshmem device. If built as a module, it will be called vsoc.
-
-config SAMSUNG_FREECESS
-	bool "thraw frozen process when recv sig"
-	default n
-	help
-	  thraw frozen process when recv sig.
 
 source "drivers/staging/android/ion/Kconfig"
 

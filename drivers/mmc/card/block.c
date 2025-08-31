@@ -3398,7 +3398,6 @@ static struct mmc_cmdq_req *mmc_cmdq_prep_dcmd(
 
 #define IS_RT_CLASS_REQ(x)     \
 	(IOPRIO_PRIO_CLASS(req_get_ioprio(x)) == IOPRIO_CLASS_RT)
-SIO_PATCH_VERSION(eMMC_CP, 1, 0, "");
 /* IOPP-emmc_cp-v1.0.4.4 */
 
 static struct mmc_cmdq_req *mmc_blk_cmdq_rw_prep(

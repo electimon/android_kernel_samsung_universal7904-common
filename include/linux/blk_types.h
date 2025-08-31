@@ -87,6 +87,10 @@ struct bio {
 	};
 
 	unsigned short		bi_vcnt;	/* how many bio_vec's */
+	int			private_enc_mode;	/* Encryption mode */
+	int 			private_algo_mode;	/* Encryption algorithm */
+	unsigned char		*key;		/* Encryption Key */
+	unsigned int		key_length;	/* Encryption Key length */
 
 	/*
 	 * Everything starting with bi_max_vecs will be preserved by bio_reset()
