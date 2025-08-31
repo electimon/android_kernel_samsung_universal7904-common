@@ -26,6 +26,8 @@ source "drivers/misc/Kconfig"
 
 source "drivers/staging/samsung/sec_notifier/Kconfig"
 
+source "drivers/muic/Kconfig"
+
 source "drivers/ide/Kconfig"
 
 source "drivers/scsi/Kconfig"
