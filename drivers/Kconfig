@@ -214,6 +214,8 @@ source "drivers/ccic/Kconfig"
 
 source "drivers/tee/Kconfig"
 
+source "drivers/fingerprint/Kconfig"
+
 source "drivers/sensorhub/Kconfig"
 
 source "drivers/motor/Kconfig"

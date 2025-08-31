@@ -194,4 +194,8 @@ obj-y                           += motor/
 obj-y  += ccic/
 obj-$(CONFIG_TEE)		+= tee/
 
+#Sensorhub
 obj-$(CONFIG_SENSORS_SSP)       += sensorhub/
+
+#Fingerprint
+obj-$(CONFIG_SENSORS_FINGERPRINT)       += fingerprint/
