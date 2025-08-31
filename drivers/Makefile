@@ -183,6 +183,10 @@ obj-$(CONFIG_STM)		+= hwtracing/stm/
 obj-$(CONFIG_ANDROID)		+= android/
 obj-$(CONFIG_NVMEM)		+= nvmem/
 obj-$(CONFIG_FPGA)		+= fpga/
+
+# Mobicore driver
+obj-$(CONFIG_TRUSTONIC_TEE)    += gud/
+
 # CCIC
 obj-y  += ccic/
 obj-$(CONFIG_TEE)		+= tee/
