@@ -704,7 +704,6 @@ void __init paging_init(void)
 #endif
 
 	bootmem_init();
-	set_memsize_kernel_type(MEMSIZE_KERNEL_OTHERS);
 }
 
 /*

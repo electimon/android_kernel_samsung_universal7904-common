@@ -1279,7 +1279,6 @@ static void rmem_dpu_device_release(struct reserved_mem *rmem, struct device *de
 
 	dpp_info("%s: base=%pa, size=%pa, first=%pa, last=%pa\n",
 			__func__, &rmem->base, &rmem->size, first, last);
-	free_memsize_reserved(rmem->base, rmem->size);
 
 	for (page = first; page != last; page++) {
 		__ClearPageReserved(page);

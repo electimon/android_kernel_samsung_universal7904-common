@@ -451,8 +451,6 @@ static int samsung_abox_debug_probe(struct platform_device *pdev)
 	if (abox_rmem) {
 #ifdef CONFIG_SND_ABOX_DEBUG_FREE_MEMORY
 		if(debug_level == 0x4F4C) {
-			free_memsize_reserved(addr, size);
-
 			for (i = 0; i < (size >> PAGE_SHIFT); i++) {
 				page = phys_to_page(addr);
 				addr += PAGE_SIZE;

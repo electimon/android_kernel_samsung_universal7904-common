@@ -445,7 +445,6 @@ static void shm_free_reserved_mem(unsigned long addr, unsigned size)
 	struct page *page;
 
 	pr_err("Release cplog reserved memory\n");
-	free_memsize_reserved(addr, size);
 	for (i = 0; i < (size >> PAGE_SHIFT); i++) {
 		page = phys_to_page(addr);
 		addr += PAGE_SIZE;
