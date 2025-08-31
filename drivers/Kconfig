@@ -210,4 +210,6 @@ source "drivers/ccic/Kconfig"
 
 source "drivers/tee/Kconfig"
 
+source "drivers/sensorhub/Kconfig"
+
 endmenu

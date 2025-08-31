@@ -185,3 +185,5 @@ obj-$(CONFIG_FPGA)		+= fpga/
 # CCIC
 obj-y  += ccic/
 obj-$(CONFIG_TEE)		+= tee/
+
+obj-$(CONFIG_SENSORS_SSP)       += sensorhub/
