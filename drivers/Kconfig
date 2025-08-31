@@ -216,4 +216,6 @@ source "drivers/tee/Kconfig"
 
 source "drivers/sensorhub/Kconfig"
 
+source "drivers/motor/Kconfig"
+
 endmenu

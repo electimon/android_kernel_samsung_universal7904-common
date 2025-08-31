@@ -187,6 +187,9 @@ obj-$(CONFIG_FPGA)		+= fpga/
 # Mobicore driver
 obj-$(CONFIG_TRUSTONIC_TEE)    += gud/
 
+# Motor
+obj-y                           += motor/
+
 # CCIC
 obj-y  += ccic/
 obj-$(CONFIG_TEE)		+= tee/
