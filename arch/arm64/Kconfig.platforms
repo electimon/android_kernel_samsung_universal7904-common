@@ -266,6 +266,13 @@ config MODEL_JACKPOT2LTE
 	help
 	  Enable this to enable support for jackpot2lte specific things.
 
+
+config MODEL_JACKPOTLTE
+	bool "Building for Samsung Galaxy A8 (2018)"
+	default n
+	help
+	  Enable this to enable support for jackpotlte specific things.
+
 endmenu
 
 endmenu
